@@ -1,0 +1,4 @@
+# Optional. Without these the app works, but sends no emails.
+RESEND_API_KEY=
+MAIL_FROM="SlotKaro <hello@your-domain.com>"
+APP_URL=http://localhost:8787

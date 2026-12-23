@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "slotkaro",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  // Static files (the React app) are served first. Only these paths run the Worker.
+  "assets": {
+    "directory": "dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // No database_id on purpose: the first `wrangler deploy` creates the database.
+  "d1_databases": [{ "binding": "DB", "database_name": "slotkaro-db" }],
+  // Sends due reminder emails and removes expired demo accounts.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": true }
+}
